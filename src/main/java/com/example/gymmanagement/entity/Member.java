@@ -25,7 +25,7 @@ public class Member {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private MembershipStatus membershipStatus;
+    private MembershipStatus membershipStatus = MembershipStatus.ACTIVE;
 
     @Column(nullable = false)
     private String fullName;
