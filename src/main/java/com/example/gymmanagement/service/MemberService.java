@@ -10,8 +10,10 @@ import com.example.gymmanagement.repository.MemberRepository;
 import com.example.gymmanagement.repository.MembershipPlanRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -36,7 +38,10 @@ public class MemberService {
         );
 
         if (activeMemberCount >= plan.getMaxMembers()) {
-            throw new IllegalStateException("Maximum number of members reached for this plan");
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Cannot register member: Membership plan limit reached."
+            );
         }
 
         Member member = memberMapper.toEntity(dto);
