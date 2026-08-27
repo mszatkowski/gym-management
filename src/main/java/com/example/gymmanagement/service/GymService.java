@@ -6,8 +6,10 @@ import com.example.gymmanagement.entity.Gym;
 import com.example.gymmanagement.mapper.GymMapper;
 import com.example.gymmanagement.repository.GymRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -21,6 +23,11 @@ public class GymService {
     @Transactional
     public void createGym(CreateGymDto createGymDto) {
         Gym gym = gymMapper.toEntity(createGymDto);
+        if (gymRepository.existsByName(gym.getName())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Gym with name '" + createGymDto.name() + "' already exists"
+            );        }
         gymRepository.save(gym);
     }
 
