@@ -14,7 +14,7 @@ public record CreateMembershipPlanDto(
         String name,
 
         @NotNull(message = "Plan type is required")
-        PlanType type,
+        PlanType planType,
 
         @NotNull(message = "Duration months is required")
         @Positive(message = "Duration months must be greater than zero")
